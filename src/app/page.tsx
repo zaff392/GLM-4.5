@@ -258,6 +258,8 @@ export default function GLM45Terminal() {
     }
 
     setMessages(prev => [...prev, userMessage])
+    // Vider le champ de saisie immédiatement AVANT le traitement
+    const messageToSend = inputValue
     setInputValue('')
     setIsLoading(true)
 
@@ -317,13 +319,13 @@ console.log("Hello World");
         })),
         {
           role: 'user',
-          content: inputValue
+          content: messageToSend
         }
       ]
 
       // Log pour débogage
       console.log('=== DÉBOGAGE ENVOI MESSAGE ===')
-      console.log('User input:', inputValue)
+      console.log('User input:', messageToSend)
       console.log('API Messages:', apiMessages)
       console.log('================================')
 
